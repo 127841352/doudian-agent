@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "doudian-agent"
 version = "0.1.0"
-description = "抖店 Agent 助理 — macOS Doudian Workbench & Qianchuan local-session HTTP CLI, Python SDK, and API catalog for AI agents"
+description = "抖店 Agent 助理：让小卖家通过 Agent 直接查抖店数据、排查千川投放与机审问题（基于 macOS 抖店工作台登录态）"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

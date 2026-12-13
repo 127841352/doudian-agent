@@ -1,227 +1,192 @@
 # doudian-agent（抖店 Agent 助理）
 
-> 面向 AI Agent 与个人商家的 **抖店后台 + 巨量千川** 纯 HTTP 命令行助理与已实测接口目录（基于 macOS 抖店工作台本地登录态）。
+小卖家管抖店挺琐碎的：每天要看订单和售后、查商品有没有被下架、看千川里哪些品投不出去、被机审拒在哪个词上。如果交给 Agent（Claude Code、Codex、OpenClaw 等）去查，走浏览器自动化又慢又容易撞风控。
 
-无需浏览器自动化，无需手写签名，只需保持本机「抖店工作台」客户端处于登录状态，即可由人工或 AI Agent（Claude Code / Codex / OpenClaw / Skill / 自定义工作流）直接通过 CLI 或 Python SDK 拉取店铺数据、巡检接口健康度、查询千川投放计划与商品机审预审结果，或从客户端本地缓存提取新鲜签名 URL 重放取数。
+这个项目做的事情很简单：**直接复用 macOS 上「抖店工作台」客户端的本地登录态**，把抖店后台和巨量千川的常用查询做成纯 HTTP 命令行工具，顺带整理好了已经实测可用的接口清单（抖店 120 个、千川 155 个）。
 
----
+电脑上只要挂着抖店工作台，你或者你的 Agent 就能直接在终端查数据、排查投放问题，不用折腾浏览器登录，也不用写一堆脚本。
 
-## 核心特性
+## 能帮小卖家做什么
 
-- **零额外登录 / 统一鉴权**：从 macOS Keychain 读取 `抖店工作台 Safe Storage` 密钥，在临时目录中解密 `Cookies` 数据库（用后即毁，不在 `/tmp` 残留明文或副本），同时兼容经典 Chromium `v10` 与新版 32 字节 `sha256(host_key)` 前缀格式。
-- **抖店后台直连（`fxg.jinritemai.com`）**：内置 **146 个收录 / 120 个已实测可用** 接口目录（覆盖商品、订单、售后、物流、流量罗盘、营销、资金、店铺、客服、用户、治理等 12 个类目），支持全量/核心模式抓取、接口健康巡检、候选接口探测与旧快照自动归档。
-- **巨量千川直连（`qianchuan.jinritemai.com`）**：内置 **155 个去重已验证** 千川接口；千川与抖店共用 `.jinritemai.com` 会话 Cookie，绝大多数接口可直接纯 HTTP GET/POST 调用。
-- **千川商品投放与机审预审诊断**：内置商品投放状态查询、计划绑定商品查询、广告文案违禁词检测、商品机审预审（`async-check-product`）以及「抖店在售商品 × 千川投放/预审 + 主体资质失效下架」一键全量扫描。
-- **客户端缓存签名重放**：针对少数强校验 `msToken`/`a_bogus` 的页面接口，直接从客户端 Electron 磁盘缓存（`Partitions/*/Cache/Cache_Data/*_0`）提取刚访问过的带签名 URL 并趁过期前重放。
-- **开箱适配 AI Agent**：全部子命令支持无交互调用、前置登录态快速失败（Fail-Fast），零账号硬编码（自动解析 `shop_id` 与 `aavid`），配合内置的 [docs/API.md](docs/API.md) 接口文档即可让 AI 直接发现并调用接口。
+- **查店铺日常数据**：拉取在售商品、订单列表、各状态订单数、售后待处理数、流量罗盘、店铺体验分和违规概况，存成 JSON 方便 Agent 直接读。
+- **排查千川“商品不可投放”**：把抖店在售商品和千川侧状态、机审预审结果对一遍，直接告诉你哪个品被拒、拒在什么原因（比如价格描述违规 `1000622`），顺便标出因主体资质失效被强制下架的商品。
+- **广告文案自检**：发计划前先跑一下千川文案检测接口，提前找出危险词和警示词。
+- **查千川计划与账号数据**：查全域推广（乘方）计划列表、计划下绑定的商品，或者直接 GET/POST 调其他已收录的千川接口。
+- **补救需要签名的页面接口**：千川里少数接口要求前端现算 `msToken`/`a_bogus`，在工作台里点开一下对应页面，立刻跑重放命令就能从客户端本地缓存里把带签名的请求捞出来取数。
 
----
+## 怎么配合 Agent 用
 
-## 工作原理
+装好之后，把仓库路径（或 [docs/API.md](docs/API.md)）给你的 Agent 看，平时就可以直接用大白话让它干活：
 
-```text
-macOS Keychain ("抖店工作台 Safe Storage")
-        │  PBKDF2-HMAC-SHA1 (1003 rounds) → AES-128-CBC key
-        ▼
-~/Library/Application Support/抖店工作台/Cookies (SQLite)
-        │  临时目录拷贝解密（进程结束自动销毁）
-        ▼
-.jinritemai.com 会话 Cookie
-   ├──► https://fxg.jinritemai.com        (抖店后台抓取 / 巡检 / 探测)
-   └──► https://qianchuan.jinritemai.com  (千川直连 / 机审预审 / 缓存签名重放)
-```
+- “跑一下 `doudian-agent qc scan`，看看有哪些在售商品在千川投不了，列出具体原因。”
+- “用 `doudian-agent crawl --core` 拉一下最新的订单和售后数据，汇总待发货和待处理售后。”
+- “用 `doudian-agent qc text` 帮我测一下这几条推广文案有没有违禁词。”
+- “参考 `docs/API.md`，帮我查一下店铺体验分和最近的违规记录。”
 
----
+命令跑之前会自动检查登录态，如果工作台掉线了会直接报错提醒你重新登录，不会卡住，也不会乱发一堆失败请求。
 
-## 环境要求与安装
+## 安装
 
-- **操作系统**：macOS（Cookie 解密依赖 macOS Keychain `security` 工具与抖店工作台 macOS 客户端）
-- **Python**：3.10+
-- **前置条件**：已安装并登录「抖店工作台」桌面客户端
+目前仅支持 **macOS**（需要从本机钥匙串读取抖店工作台客户端的 Cookie），要求 Python 3.10+。
+
+使用前先确保本机已经打开并登录了「抖店工作台」桌面客户端。
 
 ```bash
-# 直接安装（内置接口目录随包安装，可在任意工作目录运行）
+git clone https://github.com/127841352/doudian-agent.git
+cd doudian-agent
 pip install .
+```
 
-# 或开发/可编辑模式安装
-pip install -e .
+装完后可以用 `doudian-agent`，也可以直接敲短命令 `doudian`（效果一样）。不想安装到环境里的话，装完依赖也能直接跑：
 
-# 或者仅安装依赖后直接以模块方式运行
+```bash
 pip install -r requirements.txt
 PYTHONPATH=src python3 -m doudian_agent --help
 ```
 
-安装后默认提供 `doudian-agent` 命令，并附带简写别名 `doudian`（两者完全等价）。如需自定义路径或覆盖默认 `shop_id` / `aavid`，可参考 [.env.example](.env.example) 创建 `.env`（多数情况下**无需配置**）。
+`shop_id` 和千川 `aavid` 都会在登录态有效时自动获取，一般不用手动配置。如果要改数据保存目录或手动指定店铺 ID，参考 [.env.example](.env.example) 建一个 `.env` 就行。
 
----
+## 常用命令
 
-## 快速上手（CLI）
-
-### 1. 验证本地登录态
+### 1. 先检查登录态通不通
 
 ```bash
 doudian-agent auth check
 ```
 
-> 首次运行时，macOS 可能会弹出 Keychain 授权提示框，点击「允许」或「始终允许」即可。
+第一次跑的时候 macOS 会弹钥匙串授权框，点“允许”或“始终允许”就行。
 
-### 2. 抖店后台抓取与接口巡检
+### 2. 店铺数据抓取与接口巡检
 
 ```bash
-# 仅抓取核心业务接口（商品/订单/售后/登录信息，耗时短）
+# 只拉核心数据（商品、订单、售后、店铺信息），速度快，适合日常让 Agent 调
 doudian-agent crawl --core
 
-# 抓取内置 endpoints.json 中全部已验证接口，按 12 个类目落盘到 data/<时间戳>/
+# 拉取全部已验证的抖店接口，按类目存到 data/<时间戳>/
 doudian-agent crawl
 
-# 全量接口健康巡检（自动校验登录态，更新目录，记录日志，并归档超过 7 天的旧快照）
+# 全量重测接口可用性，更新目录，并把 7 天前的旧快照打包进 archive/
 doudian-agent maintain
 
-# 探测新候选路径文件（每行一个路径）
+# 探测新的候选接口（每行一个路径）
 doudian-agent probe candidates.txt --limit 40
 
-# 对缺参接口尝试自动补全参数
+# 尝试补全缺参接口
 doudian-agent fix-params
 
-# 重新生成接口清单文档 docs/API.md
+# 重新生成接口清单 docs/API.md
 doudian-agent docs
 ```
 
-### 3. 巨量千川直连与商品诊断
+### 3. 千川投放排查与直连
 
 ```bash
-# 验证千川登录态并输出 adv_id
+# 确认千川登录态
 doudian-agent qc whoami
 
-# 任意接口 GET / JSON POST 直连
+# 在售商品 × 千川投放状态 × 机审预审 × 资质失效下架 一次扫全
+doudian-agent qc scan
+
+# 查单个商品的千川机审预审结果
+doudian-agent qc check 1234567890123456789
+
+# 查商品在千川侧的投放状态（多个 ID 用逗号隔开）
+doudian-agent qc products 1234567890123456789
+
+# 查某条推广计划绑定了哪些商品
+doudian-agent qc ad 9876543210
+
+# 测广告文案违禁词 / 警示词
+doudian-agent qc text "全网最低价限时抢购"
+
+# 查全域推广（乘方）计划列表
+doudian-agent qc summary --mar-goal 1 --start 2026-09-01
+
+# 直接调任意千川 GET / POST 接口
 doudian-agent qc get /ad/api/v1/account/user/info
 doudian-agent qc post /ad/api/pmc/v1/config/center '{}'
 
-# 探测某个千川接口是否存在 / 缺少哪个必填字段
+# 探路：看某个千川接口存不存在、缺哪个字段
 doudian-agent qc probe /ad/api/pmc/v1/uni-promotion/ad/list-summary
 
-# 获取全域推广（乘方）计划列表
-doudian-agent qc summary --mar-goal 1 --start 2026-09-01
-
-# 巡检内置 qianchuan.json 中全部 GET 接口
+# 巡检已收录的千川 GET 接口
 doudian-agent qc sweep
-
-# 查询指定商品在千川侧的投放状态（支持逗号分隔多个 ID）
-doudian-agent qc products 1234567890123456789
-
-# 查询千川计划详情及绑定商品
-doudian-agent qc ad 9876543210
-
-# 广告文案合规检测（绝对化用语 / 违禁词）
-doudian-agent qc text "全网最低价限时抢购"
-
-# 单商品千川机审预审（排查“不可投放”具体原因与 reason_code）
-doudian-agent qc check 1234567890123456789
-
-# 抖店在售商品 × 千川状态 × 机审预审 × 资质失效下架 一键全量扫描
-doudian-agent qc scan
 ```
 
-### 4. 客户端缓存提取签名 URL 并重放
+### 4. 客户端缓存重放（针对需要签名的接口）
 
-针对需要页面 JS 计算 `msToken` / `a_bogus` 的少数接口（裸调常返回 HTTP 200 空体）：
+如果某个千川页面接口裸调返回空内容，说明它要求前端现算 `msToken`/`a_bogus`：
 
-1. 在抖店工作台客户端里打开对应的千川页面；
-2. 趁签名未过期（通常几分钟内），立刻执行：
+1. 在抖店工作台里点开那个千川页面；
+2. 几分钟内（签名过期前）在终端运行：
 
 ```bash
-# 扫描最近 5 分钟缓存并重放全部千川 API 请求
+# 扫最近 5 分钟缓存并重放
 doudian-agent qc replay
 
-# 放宽到最近 15 分钟，且只重放 URL 含 product 或 aweme 的接口
+# 放宽到 15 分钟，只重放路径含 product 或 aweme 的请求
 doudian-agent qc replay --minutes 15 --only product,aweme
 ```
 
-重放结果将保存至 `data/qc_replay/<时间戳>/`。
+结果会存在 `data/qc_replay/<时间戳>/` 下。
 
----
-
-## Python API 示例
+## Python 里直接调
 
 ```python
 from doudian_agent import FxgClient, QianchuanClient
 from doudian_agent.qianchuan import pre_audit_product, scan_products
 
 fxg = FxgClient()
-ok, shop = fxg.whoami()
-print("当前店铺:", ok, shop)
+print(fxg.whoami())
 
 qc = QianchuanClient(cookies=fxg.cookies)
-ok_qc, adv = qc.whoami()
-print("当前千川账户:", ok_qc, adv)
+print(qc.whoami())
 
-# 单商品机审预审
-audit = pre_audit_product(qc, product_id="1234567890123456789", fxg_client=fxg)
-print(audit)
+# 查单个商品机审预审
+print(pre_audit_product(qc, product_id="1234567890123456789", fxg_client=fxg))
 
-# 全量扫描抖店在售商品与千川预审状态
+# 扫全部在售商品
 report = scan_products(fxg, qc)
-print(f"扫描完成，共 {len(report['rows'])} 个商品")
+print(f"共扫描 {len(report['rows'])} 个商品")
 ```
 
----
+## 原理与目录
 
-## 目录结构
+思路就是从 macOS 钥匙串拿到 `抖店工作台 Safe Storage` 密钥，把客户端的 `Cookies` 数据库拷贝到临时目录解密（读完即删，不在 `/tmp` 留文件），拿到 `.jinritemai.com` 的登录态后直接请求 `fxg.jinritemai.com` 和 `qianchuan.jinritemai.com`。
+
+已验证的完整接口列表在 [docs/API.md](docs/API.md)。
 
 ```text
 doudian-agent/
-├── README.md
-├── LICENSE                        # MIT License
-├── pyproject.toml                 # 打包配置与 `doudian-agent` / `doudian` CLI 入口
-├── requirements.txt
-├── .env.example                   # 可选环境变量示例
-├── .github/workflows/ci.yml       # GitHub Actions 测试与打包验证
-├── docs/
-│   └── API.md                     # 由内置 catalog 自动生成的完整接口清单
-├── scripts/
-│   └── gen_api_md.py              # 文档生成脚本
+├── docs/API.md                # 整理好的抖店 + 千川接口清单
 ├── src/doudian_agent/
-│   ├── auth.py                    # macOS Keychain + Chromium v10 Cookie 解密
-│   ├── client.py                  # FxgClient / QianchuanClient 统一 HTTP 客户端
-│   ├── config.py                  # 路径与环境变量配置
-│   ├── docs_gen.py                # docs/API.md 渲染器
-│   ├── cli.py                     # 统一命令行入口
-│   ├── catalog/
-│   │   ├── endpoints.json         # 抖店后台接口目录（146 收录 / 120 可用）
-│   │   └── qianchuan.json         # 千川广告接口目录（155 去重，含核心接口备注）
-│   ├── doudian/                   # 抖店抓取、巡检、探测与参数修复
-│   └── qianchuan/                 # 千川直连、商品诊断与客户端缓存重放
-└── tests/                         # 离线单元测试（不依赖本机真实登录态）
+│   ├── auth.py                # 读钥匙串、解工作台 Cookie
+│   ├── client.py              # 抖店 / 千川 HTTP 客户端
+│   ├── cli.py                 # 命令行入口
+│   ├── catalog/               # 内置接口目录（endpoints.json / qianchuan.json）
+│   ├── doudian/               # 店铺抓取、巡检、探路
+│   └── qianchuan/             # 千川直连、商品预审、缓存重放
+└── tests/                     # 离线单测
 ```
 
-完整接口清单见 [docs/API.md](docs/API.md)。
+## 几点说明
 
----
+- 千川报 `40002` 一般是接口路径不对，不一定是风控；先跑 `doudian-agent qc whoami` 确认没掉登录。POST 请求必须传 JSON，不认 form 编码。
+- 精选联盟（`buyin.jinritemai.com`）是独立登录体系，工作台 Cookie 不能直接通，目前没包含进来。
+- 平台接口随时可能调整，隔阵子跑一下 `doudian-agent maintain` 和 `doudian-agent qc sweep` 就能知道哪些变了。
+- `.gitignore` 已经默认排除了 `data/`、`auth/`、`logs/`、`.env` 和 `.db`，自己二开时注意别把店铺数据或 Cookie 推到公开仓库。
+- 默认请求之间都留了间隔，别把 `--delay` 调得太激进，避免触发限流。
 
-## 已知边界与踩坑说明
-
-- **千川错误码语义**：
-  - `40002`（路径权限校验失败）通常表示**接口路径不存在**，不一定是风控拦截；请先用 `doudian-agent qc whoami` 确认会话是否过期（客户端被强制下线也会导致鉴权失败）。
-  - 返回 `Field "X" is required` 说明接口存在，只是缺少对应参数；千川 POST 仅接受 `application/json`，不接受 form 编码。
-- **精选联盟（`buyin.jinritemai.com`）**：使用独立登录体系，抖店工作台 Cookie 无法直接复用到联盟业务接口，暂未纳入本工具。
-- **接口变动**：平台内部接口路径与字段会随版本迭代调整，建议定期运行 `doudian-agent maintain` 与 `doudian-agent qc sweep` 校验可用性。
-
----
-
-## 运行测试
+## 开发与测试
 
 ```bash
 pip install -e ".[dev]"
 pytest
 ```
 
----
+## 免责声明
 
-## 安全提示与免责声明
-
-1. **请勿泄露凭证与经营数据**：本仓库的 `.gitignore` 已默认忽略 `auth/`、`data/`、`archive/`、`logs/`、`.env` 与 `*.db`。如二次开发，请确保不要把真实 Cookie、订单/客户数据或店铺快照提交到公开仓库。
-2. **合理控制频率**：工具默认内置了请求间隔（`--delay`），请勿调小间隔进行高频并发抓取，以免触发平台限流或账号异常。
-3. **免责声明**：本项目仅用于个人店铺数据备份、自研效率工具 / AI Agent 集成及技术学习研究，与抖音电商、抖店、巨量千川官方无任何关联。使用本项目所产生的一切风险与后果由使用者自行承担，请遵守相关平台服务协议与法律法规。
+本项目只用来做个人店铺的数据备份、日常排查和接 Agent 提效，和抖音电商、抖店、巨量千川官方没有关系。请遵守平台规则和法律法规，使用风险自行承担。
 
 ## License
 
