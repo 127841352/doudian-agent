@@ -1,0 +1,1455 @@
+{
+  "/api/base_margin/get_margin_version": {
+    "http": 200,
+    "code": 0,
+    "size": 82,
+    "ok": true,
+    "keys": [
+      "margin_version"
+    ]
+  },
+  "/api/commop/business_chance_center/shop_full_category/list": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 400: Bad Request"
+  },
+  "/api/content/account/list": {
+    "http": 200,
+    "code": 0,
+    "size": 304,
+    "ok": true,
+    "keys": [
+      "avatarUrl",
+      "bindType",
+      "ecoScore",
+      "userId",
+      "userName"
+    ]
+  },
+  "/api/content/get_multi_group_ab": {
+    "http": 200,
+    "code": 0,
+    "size": 66,
+    "ok": true,
+    "keys": [
+      "BaseResp",
+      "code",
+      "msg"
+    ]
+  },
+  "/api/content/shop/get_peer_operation_method_cards": {
+    "http": 200,
+    "code": 0,
+    "size": 959,
+    "ok": true,
+    "keys": [
+      "BaseResp",
+      "cardUrlList",
+      "code",
+      "msg"
+    ]
+  },
+  "/api/content/shop/is_target": {
+    "http": 200,
+    "code": 0,
+    "size": 87,
+    "ok": true,
+    "keys": [
+      "BaseResp",
+      "code",
+      "isTargetShop",
+      "msg"
+    ]
+  },
+  "/api/live/abtest/get": {
+    "http": 200,
+    "code": 0,
+    "size": 66,
+    "ok": true,
+    "keys": [
+      "BaseResp",
+      "code",
+      "msg"
+    ]
+  },
+  "/api/live/content/check_shop_category_migrate": {
+    "http": 200,
+    "code": 0,
+    "size": 84,
+    "ok": true,
+    "keys": [
+      "BaseResp",
+      "code",
+      "is_migrate",
+      "msg"
+    ]
+  },
+  "/api/live/content/get_peer_product_image_text_rank_list": {
+    "http": 200,
+    "code": 0,
+    "size": 110,
+    "ok": true
+  },
+  "/api/marketing/audience/get_operation_strategy_audience": {
+    "http": 200,
+    "code": 628002001,
+    "size": 57,
+    "ok": false
+  },
+  "/api/marketing/member/shop/get_config_process_for_bar": {
+    "http": 200,
+    "code": 628002001,
+    "size": 57,
+    "ok": false
+  },
+  "/api/marketing/member/shop/get_pop_msg": {
+    "http": 200,
+    "code": 0,
+    "size": 48,
+    "ok": true,
+    "keys": [
+      "pop_components"
+    ]
+  },
+  "/api/marketing/member/shop/status": {
+    "http": 200,
+    "code": 628002001,
+    "size": 57,
+    "ok": false
+  },
+  "/api/marketing/member/shop_info": {
+    "http": 200,
+    "code": 0,
+    "size": 162,
+    "ok": true,
+    "keys": [
+      "is_cross_border",
+      "operating_level",
+      "enter_info",
+      "user_level_config",
+      "official_account_info",
+      "ranking_status"
+    ]
+  },
+  "/api/marketing/operation_task/get_or_create_shop_operation_version": {
+    "http": 200,
+    "code": 0,
+    "size": 40,
+    "ok": true,
+    "keys": [
+      "version"
+    ]
+  },
+  "/api/member/dashboard/get_data_date_range": {
+    "http": 200,
+    "code": 0,
+    "size": 72,
+    "ok": true,
+    "keys": [
+      "min_date",
+      "max_date"
+    ]
+  },
+  "/api/member/dashboard/get_shop_member_sales_activity_list": {
+    "http": 200,
+    "code": 0,
+    "size": 460,
+    "ok": true,
+    "keys": [
+      "code",
+      "msg",
+      "activity_list"
+    ]
+  },
+  "/api/only_server/config/get": {
+    "http": 200,
+    "code": -1,
+    "size": 45,
+    "ok": false
+  },
+  "/api/order/QueryLogisticsPrintItemLatest": {
+    "http": 200,
+    "code": 0,
+    "size": 451,
+    "ok": true,
+    "keys": [
+      "address_id",
+      "company_code",
+      "template_code",
+      "address_info",
+      "printer",
+      "fetch_type"
+    ]
+  },
+  "/api/order/getAftersaleAddressAndLogisticsTemplate": {
+    "http": 200,
+    "code": 0,
+    "size": 186,
+    "ok": true,
+    "keys": [
+      "has_aftersale_address",
+      "has_template",
+      "has_logistics_service",
+      "has_printer"
+    ]
+  },
+  "/api/order/getNotice": {
+    "http": 200,
+    "code": 0,
+    "size": 573,
+    "ok": true,
+    "keys": [
+      "notice_list"
+    ]
+  },
+  "/api/order/getPackageConfig": {
+    "http": 200,
+    "code": 10003,
+    "size": 79,
+    "ok": false
+  },
+  "/api/order/queryCombineOrderGrayShopStatus": {
+    "http": 200,
+    "code": 0,
+    "size": 94,
+    "ok": true,
+    "keys": [
+      "status",
+      "percent"
+    ]
+  },
+  "/api/order/query_shop_id_gray": {
+    "http": 200,
+    "code": 0,
+    "size": 1138,
+    "ok": true,
+    "keys": [
+      "is_gray",
+      "is_priority_delivery_gray",
+      "is_suggested_total_amount",
+      "is_sms_opened",
+      "is_order_list_open_ai_help_search",
+      "is_support_ship_delay_negotiate"
+    ]
+  },
+  "/api/order/searchlist?order=desc&order_by=create_time&page=0&pageSize=50&source=shop_order_view_upgrade&tab=all": {
+    "http": 200,
+    "code": 0,
+    "size": 1970110,
+    "ok": true,
+    "keys": [
+      "order_id",
+      "shop_order_id",
+      "order_status",
+      "user_id",
+      "now_ts",
+      "pay_type"
+    ]
+  },
+  "/api/scale_shop/doudian_im/shop/user/unread_count": {
+    "http": 200,
+    "code": 0,
+    "size": 115,
+    "ok": true,
+    "keys": [
+      "has_doudian_im_visibility",
+      "unread_key_msg_count",
+      "unread_msg_count"
+    ]
+  },
+  "/api/shop/overview/data": {
+    "http": 200,
+    "code": 0,
+    "size": 2332,
+    "ok": true,
+    "keys": [
+      "metrics",
+      "period"
+    ]
+  },
+  "/api/shop/overview/genre_and_channel/enums": {
+    "http": 200,
+    "code": 0,
+    "size": 432,
+    "ok": true,
+    "keys": [
+      "channels",
+      "genres"
+    ]
+  },
+  "/api/shopbackend/btas/queryMemberAccountInfo": {
+    "http": 200,
+    "code": 0,
+    "size": 227,
+    "ok": true,
+    "keys": [
+      "Mid",
+      "MidType",
+      "UidType",
+      "Uid",
+      "ShopChargeName",
+      "BusinessLicense"
+    ]
+  },
+  "/api/video/account_shopping_cart_precheck": {
+    "http": 200,
+    "code": 0,
+    "size": 189,
+    "ok": true,
+    "keys": [
+      "bindNum",
+      "canBind",
+      "depositGray",
+      "depositPaid",
+      "displayAutoPost",
+      "remainBindNum"
+    ]
+  },
+  "/api/video/pre_check": {
+    "http": 200,
+    "code": 0,
+    "size": 127,
+    "ok": true,
+    "keys": [
+      "bindAccount",
+      "depositPaid",
+      "isGray"
+    ]
+  },
+  "/byteshop/broadcast/getFrontierAccessInfo": {
+    "http": 200,
+    "code": 4000,
+    "size": 82,
+    "ok": false
+  },
+  "/byteshop/broadcast/getIMUnReplyCustomerNum": {
+    "http": 200,
+    "code": 0,
+    "size": 90,
+    "ok": true,
+    "keys": [
+      "un_replay_customer_num"
+    ]
+  },
+  "/byteshop/helpdesk/ai_switch_config": {
+    "http": 200,
+    "code": 0,
+    "size": 96,
+    "ok": true,
+    "keys": [
+      "has_im_exper",
+      "im_exper"
+    ]
+  },
+  "/byteshop/helpdesk/check_version": {
+    "http": 200,
+    "code": 0,
+    "size": 1371,
+    "ok": true,
+    "keys": [
+      "hide_im_schema_gray",
+      "is_hide_help_desk_content",
+      "ai_gray_config",
+      "l4_config",
+      "suggest_ab_info_map",
+      "suggest_ab_info_map_v2"
+    ]
+  },
+  "/byteshop/helpdesk/get_new_unread_msg": {
+    "http": 200,
+    "code": 0,
+    "size": 73,
+    "ok": true,
+    "keys": [
+      "count"
+    ]
+  },
+  "/byteshop/helpdesk/get_rec_content": {
+    "http": 200,
+    "code": 0,
+    "size": 208,
+    "ok": true,
+    "keys": [
+      "active_code",
+      "show_type",
+      "head_info",
+      "rec_content",
+      "contact_button",
+      "content_detail"
+    ]
+  },
+  "/byteshop/home/strong_dep": {
+    "http": 200,
+    "code": 0,
+    "size": 202,
+    "ok": true,
+    "keys": [
+      "in_mini_menu_gray",
+      "in_menu_merge_gray",
+      "can_switch_menu",
+      "now_in_mini_menu",
+      "need_choose_reason",
+      "menu_display_mode"
+    ]
+  },
+  "/byteshop/logininfo": {
+    "http": 200,
+    "code": 0,
+    "size": 209,
+    "ok": true,
+    "keys": [
+      "shop_id",
+      "shop_name",
+      "toutiao_id",
+      "is_sub_account",
+      "sub_toutiao_id",
+      "operate_status"
+    ]
+  },
+  "/byteshop/menu/helper": {
+    "http": 200,
+    "code": 0,
+    "size": 596,
+    "ok": true,
+    "keys": [
+      "id",
+      "name",
+      "menu_type",
+      "material_type",
+      "material_url",
+      "title"
+    ]
+  },
+  "/byteshop/menu/list/v2": {
+    "http": 200,
+    "code": 0,
+    "size": 416890,
+    "ok": true,
+    "keys": [
+      "menu_list",
+      "track_info"
+    ]
+  },
+  "/byteshop/menu/navigate": {
+    "http": 200,
+    "code": 0,
+    "size": 15038,
+    "ok": true,
+    "keys": [
+      "id",
+      "name",
+      "url",
+      "pid",
+      "status",
+      "desc"
+    ]
+  },
+  "/byteshop/shopuser/getAdminV2": {
+    "http": 200,
+    "code": 0,
+    "size": 123,
+    "ok": true,
+    "keys": [
+      "shop_charge_mobile",
+      "shop_charge_name"
+    ]
+  },
+  "/byteshop/window/commonConfig": {
+    "http": 200,
+    "code": 0,
+    "size": 823,
+    "ok": true,
+    "keys": [
+      "hit_configured_selected",
+      "configured_selected_material_sort",
+      "service_tmp_authorization",
+      "story_authorization",
+      "isv_authorization",
+      "personalization_authorization"
+    ]
+  },
+  "/compass_api/config_center/category/cate_list?level=1": {
+    "http": 200,
+    "code": 0,
+    "size": 229,
+    "ok": true,
+    "keys": [
+      "msg",
+      "st"
+    ]
+  },
+  "/compass_api/config_center/data_range_v2": {
+    "http": 200,
+    "code": 621000601,
+    "size": 31,
+    "ok": false
+  },
+  "/compass_api/config_center/page_metric": {
+    "http": 200,
+    "code": 0,
+    "size": 27,
+    "ok": true
+  },
+  "/compass_api/fe_dynamic/page/schema/v2": {
+    "http": 200,
+    "code": 10002,
+    "size": 74,
+    "ok": false
+  },
+  "/compass_api/shop/mall/dd_search/after_watch/author_video_list": {
+    "http": 200,
+    "code": 621100601,
+    "size": 31,
+    "ok": false
+  },
+  "/compass_api/shop/mall/dd_search/after_watch/benefit": {
+    "http": 200,
+    "code": 0,
+    "size": 17,
+    "ok": true,
+    "keys": [
+      "msg",
+      "st"
+    ]
+  },
+  "/compass_api/shop/mall/dd_search/after_watch/default_tab": {
+    "http": 200,
+    "code": 0,
+    "size": 42,
+    "ok": true,
+    "keys": [
+      "default_tab"
+    ]
+  },
+  "/compass_api/shop/mall/dd_search/after_watch/permission_v2": {
+    "http": 200,
+    "code": 0,
+    "size": 483,
+    "ok": true,
+    "keys": [
+      "audit_status",
+      "date_info",
+      "extra",
+      "is_30d_no_publish_item",
+      "is_bind",
+      "is_exit"
+    ]
+  },
+  "/compass_api/shop/mall/dd_search/after_watch/video_cnt_v2": {
+    "http": 200,
+    "code": 0,
+    "size": 73,
+    "ok": true,
+    "keys": [
+      "msg",
+      "st",
+      "video_cnt"
+    ]
+  },
+  "/compass_api/shop/mall/dd_search/search_ad_module/card_list": {
+    "http": 200,
+    "code": 0,
+    "size": 6650,
+    "ok": true,
+    "keys": [
+      "module_data"
+    ]
+  },
+  "/compass_api/shop/mall/dd_search/search_analysis/core_data": {
+    "http": 200,
+    "code": 621100702,
+    "size": 37,
+    "ok": false
+  },
+  "/compass_api/shop/mall/dd_search/search_analysis/core_data_trend_v2": {
+    "http": 200,
+    "code": 621100702,
+    "size": 37,
+    "ok": false
+  },
+  "/compass_api/shop/mall/dd_search/search_analysis/optimize_effect_agg": {
+    "http": 200,
+    "code": 0,
+    "size": 27,
+    "ok": true
+  },
+  "/compass_api/shop/mall/dd_search/search_analysis/weekly_report_summary": {
+    "http": 200,
+    "code": 0,
+    "size": 187,
+    "ok": true,
+    "keys": [
+      "is_hide",
+      "pay_amt_incr",
+      "show_ucnt_incr"
+    ]
+  },
+  "/compass_api/shop/mall/search_analysis/industry_words/doudian_rank_v3": {
+    "http": 200,
+    "code": 0,
+    "size": 2052,
+    "ok": true,
+    "keys": [
+      "module_data"
+    ]
+  },
+  "/compass_api/shop/mall/search_analysis/top_reach_task_card": {
+    "http": 200,
+    "code": 0,
+    "size": 3773,
+    "ok": true,
+    "keys": [
+      "module_data"
+    ]
+  },
+  "/compass_api/shop/mall/search_diagnosis/batch_tool_card_v2": {
+    "http": 200,
+    "code": 100008,
+    "size": 28,
+    "ok": false
+  },
+  "/compass_api/shop/mall/search_diagnosis/optimize_list": {
+    "http": 200,
+    "code": 0,
+    "size": 1186,
+    "ok": true,
+    "keys": [
+      "display_rank",
+      "factor_code_list",
+      "optimize_display",
+      "optimize_enum"
+    ]
+  },
+  "/compass_api/shop/mall/search_diagnosis/permission": {
+    "http": 200,
+    "code": 0,
+    "size": 47,
+    "ok": true,
+    "keys": [
+      "is_permission"
+    ]
+  },
+  "/compass_api/shop/mall/search_diagnosis/product_label_list": {
+    "http": 200,
+    "code": 0,
+    "size": 226,
+    "ok": true,
+    "keys": [
+      "label_display",
+      "label_type"
+    ]
+  },
+  "/compass_api/shop/mall/search_diagnosis/recommend_optimized_product_v2": {
+    "http": 200,
+    "code": 0,
+    "size": 47781,
+    "ok": true,
+    "keys": [
+      "extra",
+      "label_type_list",
+      "optimize_list",
+      "page_result",
+      "product_list"
+    ]
+  },
+  "/compass_api/shop/mall/search_diagnosis/tab_num_v2": {
+    "http": 200,
+    "code": 621100702,
+    "size": 47,
+    "ok": false
+  },
+  "/compass_api/shop/mall/shop_rank/search_v2": {
+    "http": 200,
+    "code": 0,
+    "size": 6646,
+    "ok": true,
+    "keys": [
+      "module_data"
+    ]
+  },
+  "/compass_api/shop/video/account_analysis/core_index": {
+    "http": 200,
+    "code": 100003,
+    "size": 28,
+    "ok": false
+  },
+  "/doudian/ai/common_suggest?biz_type=1&product_scene_id=14&suggest_biz_type=1": {
+    "http": 200,
+    "code": 0,
+    "size": 64,
+    "ok": true,
+    "keys": [
+      "code",
+      "msg"
+    ]
+  },
+  "/doudian/ai/get_ai_page_config": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 400: Bad Request"
+  },
+  "/doudian/ai/get_async_task": {
+    "http": 200,
+    "code": 0,
+    "size": 97,
+    "ok": true,
+    "keys": [
+      "has_red_dot",
+      "is_waiting",
+      "completed_task_num"
+    ]
+  },
+  "/doudian/ai/get_banner_info": {
+    "http": 200,
+    "code": 0,
+    "size": 302,
+    "ok": true,
+    "keys": [
+      "banner_info",
+      "todo_info",
+      "hide_im_schema"
+    ]
+  },
+  "/doudian/ai/search_config": {
+    "http": 200,
+    "code": 0,
+    "size": 716,
+    "ok": true,
+    "keys": [
+      "tab_list",
+      "experiment",
+      "web_search_config"
+    ]
+  },
+  "/doudian_pc/api/frontpage/getEnterAllianceInfo": {
+    "http": 200,
+    "code": 0,
+    "size": 1701,
+    "ok": true,
+    "keys": [
+      "is_enter_alliance",
+      "rules"
+    ]
+  },
+  "/doudian_pc/api/xdshop/get": {
+    "http": 200,
+    "code": 0,
+    "size": 247,
+    "ok": true,
+    "keys": [
+      "is_hour_arrived",
+      "is_banned",
+      "shop_type",
+      "account_type",
+      "account_child_type",
+      "status"
+    ]
+  },
+  "/doudian_pc/api/xdshop/get_enter_param": {
+    "http": 200,
+    "code": 0,
+    "size": 656,
+    "ok": true,
+    "keys": [
+      "shop_id",
+      "shop_name",
+      "shop_status",
+      "user_id",
+      "is_alliance",
+      "recheck_num"
+    ]
+  },
+  "/doudian_pc/pc/api/strategy/navigation": {
+    "http": 200,
+    "code": 0,
+    "size": 987,
+    "ok": true,
+    "keys": [
+      "available_version",
+      "old_operating_authority",
+      "is_use_new",
+      "is_new_shop",
+      "version",
+      "auto_launch_switch"
+    ]
+  },
+  "/doudian_pc/pc/api/strategy/switch_sign": {
+    "http": 200,
+    "code": 0,
+    "size": 140,
+    "ok": true,
+    "keys": [
+      "swith_sign"
+    ]
+  },
+  "/ecomauth/loginv1/get_login_user_detail_info": {
+    "http": 200,
+    "code": 4000,
+    "size": 76,
+    "ok": false
+  },
+  "/ecomauth/loginv1/session_check": {
+    "http": 200,
+    "code": 0,
+    "size": 85,
+    "ok": true,
+    "keys": [
+      "check_code"
+    ]
+  },
+  "/ecomauth/loginv1/sso_mode": {
+    "http": 200,
+    "code": 4000,
+    "size": 98,
+    "ok": false
+  },
+  "/governance/shop/appeal/ab_config": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 404: Not Found"
+  },
+  "/governance/shop/experiencescore/getOrderOrRights": {
+    "http": 200,
+    "code": 0,
+    "size": 64,
+    "ok": true
+  },
+  "/governance/shop/experiencescore/getOverviewV10": {
+    "http": 200,
+    "code": 0,
+    "size": 496,
+    "ok": true,
+    "keys": [
+      "category",
+      "industry_brand_type",
+      "has_data",
+      "score_type",
+      "done_info",
+      "grow_score_info"
+    ]
+  },
+  "/governance/shop/experiencescore/getSubScoreMetricsV10": {
+    "http": 200,
+    "code": 0,
+    "size": 185,
+    "ok": true,
+    "keys": [
+      "shop_id",
+      "shop_name",
+      "category",
+      "shop_order_latest_30_cnt",
+      "begin_date",
+      "current_date"
+    ]
+  },
+  "/governance/shop/experiencescore/getVersionSwitchInfo": {
+    "http": 200,
+    "code": 0,
+    "size": 183,
+    "ok": true,
+    "keys": [
+      "switch_key",
+      "preview",
+      "switch",
+      "switch_logo",
+      "preview_date",
+      "switch_date"
+    ]
+  },
+  "/governance/shop/penalty/get_high_frequency_penalty": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 404: Not Found"
+  },
+  "/governance/shop/penalty/get_violation_cash_info": {
+    "http": 200,
+    "code": 0,
+    "size": 222,
+    "ok": true,
+    "keys": [
+      "amount",
+      "late_penalty",
+      "frozen_ticket",
+      "repayment_ticket",
+      "late_repayment_ticket",
+      "deducted_amount"
+    ]
+  },
+  "/governance/shop/penalty/v2/enum_config": {
+    "http": 200,
+    "code": 0,
+    "size": 5191,
+    "ok": true,
+    "keys": [
+      "object_id_type",
+      "ticket_status",
+      "risk_status",
+      "violation_cash_status",
+      "exec_types",
+      "enable_automatically_revoke_penalty_node_id_list"
+    ]
+  },
+  "/governance/shop/penalty/v3/ab_config": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 404: Not Found"
+  },
+  "/governance/shop/penalty/v3/get_ticket_list": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 404: Not Found"
+  },
+  "/governance/shop/penalty/v3/overview_data": {
+    "http": 200,
+    "code": 0,
+    "size": 414,
+    "ok": true,
+    "keys": [
+      "description",
+      "risk_pending",
+      "risk_all",
+      "risk_suggest",
+      "risk_first",
+      "risk_can_improve"
+    ]
+  },
+  "/marketing/activity/v1/get_activity_gray?activity_id=0": {
+    "http": 200,
+    "code": 520300005,
+    "size": 98,
+    "ok": false
+  },
+  "/marketing/pc/v1/common/check_new_merchant": {
+    "http": 0,
+    "code": null,
+    "size": 0,
+    "ok": false,
+    "err": "HTTP Error 400: Bad Request"
+  },
+  "/marketing/promotion/v1/check_channel_product_gray": {
+    "http": 200,
+    "code": 0,
+    "size": 58,
+    "ok": true,
+    "keys": [
+      "in_gray"
+    ]
+  },
+  "/marketing/promotion/v1/get_promotion_simplify_config": {
+    "http": 200,
+    "code": 0,
+    "size": 4024,
+    "ok": true,
+    "keys": [
+      "activity_count_config",
+      "discount_margin_config",
+      "gray_config",
+      "shop_statistics"
+    ]
+  },
+  "/marketing/promotion/v1/get_tool_offline_setting": {
+    "http": 200,
+    "code": 0,
+    "size": 804,
+    "ok": true,
+    "keys": [
+      "offline_settings"
+    ]
+  },
+  "/order/torder/front_interface_gray_shop": {
+    "http": 200,
+    "code": 0,
+    "size": 216,
+    "ok": true,
+    "keys": [
+      "gray_shop"
+    ]
+  },
+  "/product/tcomment/checkOpenGptReply": {
+    "http": 200,
+    "code": 0,
+    "size": 125,
+    "ok": true,
+    "keys": [
+      "is_open",
+      "has_upgraded"
+    ]
+  },
+  "/product/tcomment/commentCRM": {
+    "http": 200,
+    "code": 0,
+    "size": 335,
+    "ok": true,
+    "keys": [
+      "switch_status",
+      "url",
+      "statistics",
+      "is_show"
+    ]
+  },
+  "/product/tcomment/commentIndexWarning": {
+    "http": 200,
+    "code": 0,
+    "size": 83,
+    "ok": true
+  },
+  "/product/tcomment/commentList": {
+    "http": 200,
+    "code": 0,
+    "size": 81,
+    "ok": true
+  },
+  "/product/tcomment/getCommentGiftDetail": {
+    "http": 200,
+    "code": 0,
+    "size": 368,
+    "ok": true,
+    "keys": [
+      "has_created_activity",
+      "activity_status",
+      "activity_start_time",
+      "activity_product_count",
+      "activity_stats",
+      "activity_desc"
+    ]
+  },
+  "/product/tcomment/getUnreplyNegativeCommentList": {
+    "http": 200,
+    "code": 0,
+    "size": 81,
+    "ok": true
+  },
+  "/product/tcomment/isInAllowList": {
+    "http": 200,
+    "code": 0,
+    "size": 82,
+    "ok": true
+  },
+  "/product/tcomment/statistics": {
+    "http": 200,
+    "code": 0,
+    "size": 9882,
+    "ok": true,
+    "keys": [
+      "good_rate",
+      "compare_last",
+      "worst_count",
+      "worst_today_rise",
+      "worst_to_reply",
+      "negative_count"
+    ]
+  },
+  "/product/tproduct/aggsProductCount": {
+    "http": 200,
+    "code": 0,
+    "size": 161,
+    "ok": true,
+    "keys": [
+      "audit",
+      "draft",
+      "forbidden",
+      "onsale",
+      "sell_out_new",
+      "unpass"
+    ]
+  },
+  "/product/tproduct/canCreateGood": {
+    "http": 200,
+    "code": 0,
+    "size": 308,
+    "ok": true,
+    "keys": [
+      "can_create"
+    ]
+  },
+  "/product/tproduct/categoryOptionsN": {
+    "http": 200,
+    "code": 0,
+    "size": 9012,
+    "ok": true,
+    "keys": [
+      "id",
+      "name",
+      "parent_cid",
+      "level",
+      "enable",
+      "is_leaf"
+    ]
+  },
+  "/product/tproduct/count_channel_product": {
+    "http": 200,
+    "code": 0,
+    "size": 66,
+    "ok": true
+  },
+  "/product/tproduct/downloadProductFields": {
+    "http": 200,
+    "code": 0,
+    "size": 1448,
+    "ok": true,
+    "keys": [
+      "field_code",
+      "field_name",
+      "mandatory"
+    ]
+  },
+  "/product/tproduct/getProductGroupList?pageSize=100": {
+    "http": 200,
+    "code": 0,
+    "size": 66,
+    "ok": true
+  },
+  "/product/tproduct/getResource": {
+    "http": 200,
+    "code": 0,
+    "size": 6628,
+    "ok": true,
+    "keys": [
+      "id",
+      "token",
+      "name",
+      "seats"
+    ]
+  },
+  "/product/tproduct/getShopShipDelayRule": {
+    "http": 200,
+    "code": 0,
+    "size": 295,
+    "ok": true,
+    "keys": [
+      "value",
+      "rule"
+    ]
+  },
+  "/product/tproduct/isInAllowlist": {
+    "http": 200,
+    "code": 0,
+    "size": 65,
+    "ok": true
+  },
+  "/product/tproduct/isShopAuthorize": {
+    "http": 200,
+    "code": 0,
+    "size": 77,
+    "ok": true
+  },
+  "/product/tproduct/list?page=0&pageSize=50&draft_status=0": {
+    "http": 200,
+    "code": 0,
+    "size": 84926,
+    "ok": true,
+    "keys": [
+      "alerts",
+      "product_id",
+      "shop_id",
+      "name",
+      "product_url",
+      "product_url_for_copy"
+    ]
+  },
+  "/product/tproduct/listBanner": {
+    "http": 200,
+    "code": 0,
+    "size": 111,
+    "ok": true,
+    "keys": [
+      "middlebar_tips",
+      "top_tips"
+    ]
+  },
+  "/product/tproduct/listTractionItems?tab=onSale": {
+    "http": 200,
+    "code": 0,
+    "size": 106,
+    "ok": true
+  },
+  "/product/tproduct/material/generateMaterialTraceId": {
+    "http": 200,
+    "code": 0,
+    "size": 123,
+    "ok": true,
+    "keys": [
+      "trace_id"
+    ]
+  },
+  "/product/tproduct/material/imageTextVideo/getShopSubmitQuota": {
+    "http": 200,
+    "code": 0,
+    "size": 205,
+    "ok": true,
+    "keys": [
+      "all_quota",
+      "algorithm_submitted",
+      "product_submitted",
+      "display_algorithm_image_text",
+      "display_product_image_text"
+    ]
+  },
+  "/product/tproduct/queryExcitation": {
+    "http": 200,
+    "code": 0,
+    "size": 100,
+    "ok": true,
+    "keys": [
+      "new_publish_product"
+    ]
+  },
+  "/product/tproduct/rectifyInfo": {
+    "http": 200,
+    "code": 0,
+    "size": 175,
+    "ok": true,
+    "keys": [
+      "is_shop_grant_auto_rectification",
+      "shop_can_auto_rectification",
+      "rectify_product_count"
+    ]
+  },
+  "/product_diagnose/tproduct/diagnose_filed_config": {
+    "http": 200,
+    "code": 0,
+    "size": 480,
+    "ok": true,
+    "keys": [
+      "ingredient_table",
+      "main_img_video",
+      "nutrition_table",
+      "pic",
+      "pic_3_to_4",
+      "props"
+    ]
+  },
+  "/product_diagnose/tproduct/get_diagnose_optimized_tool": {
+    "http": 200,
+    "code": 0,
+    "size": 148,
+    "ok": true,
+    "keys": [
+      "important_quality_diagnose_tool",
+      "important_diagnose_tool_list"
+    ]
+  },
+  "/product_diagnose/tproduct/get_diagnose_product_list": {
+    "http": 200,
+    "code": 10001,
+    "size": 92,
+    "ok": false
+  },
+  "/product_diagnose/tproduct/get_diagnose_quality_score_version": {
+    "http": 200,
+    "code": 0,
+    "size": 187,
+    "ok": true,
+    "keys": [
+      "is_new_quality_score_allow",
+      "is_show_new_diagnose_tool",
+      "quality_score_versions"
+    ]
+  },
+  "/product_diagnose/tproduct/get_diagnose_recommend_product_pool": {
+    "http": 200,
+    "code": 0,
+    "size": 156,
+    "ok": true,
+    "keys": [
+      "total_recommend_product_num",
+      "total_product_num",
+      "recommend_product_tag"
+    ]
+  },
+  "/product_diagnose/tproduct/get_diagnose_task": {
+    "http": 200,
+    "code": 0,
+    "size": 1277,
+    "ok": true,
+    "keys": [
+      "product_num_total",
+      "product_num_finished",
+      "task_status",
+      "product_num_to_improve",
+      "product_num_to_improve_total",
+      "problem_num_total"
+    ]
+  },
+  "/product_diagnose/tproduct/get_prop_auto_opt_shop_benefit": {
+    "http": 200,
+    "code": 0,
+    "size": 218,
+    "ok": true,
+    "keys": [
+      "records",
+      "is_open_auto_opt"
+    ]
+  },
+  "/product_diagnose/tproduct/get_render_rule": {
+    "http": 200,
+    "code": 0,
+    "size": 1516,
+    "ok": true,
+    "keys": [
+      "optimization_cascate_filter"
+    ]
+  },
+  "/product_diagnose/tproduct/get_title_seo_auto_opt_shop_status": {
+    "http": 200,
+    "code": 0,
+    "size": 84,
+    "ok": true,
+    "keys": [
+      "status"
+    ]
+  },
+  "/shopuser/aftersale/counts": {
+    "http": 200,
+    "code": 0,
+    "size": 1163,
+    "ok": true,
+    "keys": [
+      "presale_all_audit",
+      "refund_audit",
+      "return_audit",
+      "return_receive",
+      "upload_refund",
+      "return_ship"
+    ]
+  },
+  "/shopuser/aftersale/getAfterSaleListShowConfig": {
+    "http": 200,
+    "code": 0,
+    "size": 51886,
+    "ok": true,
+    "keys": [
+      "op_button_list",
+      "version",
+      "fields",
+      "order_by",
+      "batch_op_buttons",
+      "export_button"
+    ]
+  },
+  "/shopuser/power/eBillShopConfigs": {
+    "http": 200,
+    "code": 0,
+    "size": 158,
+    "ok": true,
+    "keys": [
+      "has_ebill_address",
+      "has_template",
+      "has_ebill_service",
+      "group"
+    ]
+  },
+  "/shopuser/power/getAnnouncement": {
+    "http": 200,
+    "code": 0,
+    "size": 29,
+    "ok": true
+  },
+  "/shopuser/power/getEbillShopGray": {
+    "http": 200,
+    "code": 0,
+    "size": 120,
+    "ok": true,
+    "keys": [
+      "grayEnum",
+      "grayTypes"
+    ]
+  },
+  "/shopuser/power/getHideGuideInfo": {
+    "http": 200,
+    "code": 0,
+    "size": 1838,
+    "ok": true,
+    "keys": [
+      "hideGuide",
+      "expressList"
+    ]
+  },
+  "/shopuser/power/getPackageFastTagInfo": {
+    "http": 200,
+    "code": 602712501,
+    "size": 96,
+    "ok": false
+  },
+  "/shopuser/power/logisticslist": {
+    "http": 200,
+    "code": 0,
+    "size": 59751,
+    "ok": true,
+    "keys": [
+      "abbr",
+      "logistics"
+    ]
+  },
+  "/shopuser/power/queryInGray": {
+    "http": 200,
+    "code": 0,
+    "size": 204,
+    "ok": true,
+    "keys": [
+      "array[9]"
+    ]
+  },
+  "/shopuser/power/searchTemplates": {
+    "http": 200,
+    "code": 0,
+    "size": 108,
+    "ok": true,
+    "keys": [
+      "list",
+      "total"
+    ]
+  },
+  "/shopuser/power/shareExpressList": {
+    "http": 200,
+    "code": 0,
+    "size": 93,
+    "ok": true,
+    "keys": [
+      "sendShareEbill",
+      "acceptShareEbill",
+      "validFlag"
+    ]
+  },
+  "/shopuser/support/queryTodayPopupTouch": {
+    "http": 200,
+    "code": 0,
+    "size": 91,
+    "ok": true,
+    "keys": [
+      "needPopup"
+    ]
+  },
+  "/shopuser/tshopuser/getAfterSaleList": {
+    "http": 200,
+    "code": 0,
+    "size": 7214,
+    "ok": true,
+    "keys": [
+      "address_list",
+      "has_error_address",
+      "err_address_tips_msg",
+      "err_address_tips_msg_v2",
+      "err_address_tips_msg_map",
+      "default_address"
+    ]
+  },
+  "/shopuser/tshopuser/listAftersaleStrategy": {
+    "http": 200,
+    "code": 0,
+    "size": 97,
+    "ok": true
+  }
+}

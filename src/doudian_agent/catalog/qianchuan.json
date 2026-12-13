@@ -1,0 +1,784 @@
+{
+  "unique_count": 155,
+  "verified": [
+    {
+      "path": "/ad/api/creation/agw/ad/get-custom-crowd",
+      "method": "GET",
+      "size": 1712
+    },
+    {
+      "path": "/ad/api/creation/agw/aweme/getAutoAwemeMutualExclusion",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/agw/creative/get-dynamic-pack",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/agw/creative/get-or-search-title-library",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/agw/creative/get-suggested-creative-title",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/get-nobid-compensate-invalid-info",
+      "method": "GET",
+      "size": 676
+    },
+    {
+      "path": "/ad/api/creation/material/auth-key",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/material/batch-get-video-analysis-type",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/material/get-items-by-product",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/material/get-scene-key-map",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/material/image-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/material/video-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/account/get-creation-data-for-awaken-customer",
+      "method": "GET",
+      "size": 1274
+    },
+    {
+      "path": "/ad/api/creation/v1/account/get-creation-status-for-awaken-customer",
+      "method": "GET",
+      "size": 65
+    },
+    {
+      "path": "/ad/api/creation/v1/activity/get-roi2-product-redpacket-info-in-tab",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/ad/ad-detail-basic",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/ad/ad-detail-plus",
+      "method": "GET",
+      "size": 13941
+    },
+    {
+      "path": "/ad/api/creation/v1/ad/adDetail",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/ad/blockVideoMaterial",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/ad/get-libra-min-budget-limit",
+      "method": "GET",
+      "size": 88
+    },
+    {
+      "path": "/ad/api/creation/v1/audit/async-check-product",
+      "method": "GET",
+      "size": 0,
+      "note": "商品机审预审（不可投放判定源）：?product=<pid>&shop_id= → {status_value:pending|passed|rejected, dangerWords, warningWords:[{reason,reason_code,text_list,img_url_list,vid_list}]}。rejected=不可投，reason_code 1000622=价格描述违规。状态动态变化 pending→passed/rejected，需即时查"
+    },
+    {
+      "path": "/ad/api/creation/v1/aweme/get-account-risk-defense",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/aweme/get-aweme-list-v2",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/config-manage/get-oeconfig-creation-link",
+      "method": "GET",
+      "size": 339
+    },
+    {
+      "path": "/ad/api/creation/v1/district/get-all-districts",
+      "method": "GET",
+      "size": 91731
+    },
+    {
+      "path": "/ad/api/creation/v1/district/get-all-districts-by-develop",
+      "method": "GET",
+      "size": 79092
+    },
+    {
+      "path": "/ad/api/creation/v1/get-overall-growth_traction",
+      "method": "GET",
+      "size": 70
+    },
+    {
+      "path": "/ad/api/creation/v1/get-qcpx-open-rate",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/check-text",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/get-ebp-group-video-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/get-high-quality-video-materials",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/get-recommend-product-material",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/get-source-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/material/get-video-play-info",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/one-click-creation/getAggregationInfo",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/product/check-product-delivery-type",
+      "method": "GET",
+      "size": 0,
+      "note": "投放类型检查：响应即 grayOutCheckResults。GET+query，参数名待精确定位"
+    },
+    {
+      "path": "/ad/api/creation/v1/product/get-product-detail",
+      "method": "POST",
+      "size": 0,
+      "note": "商品自选取数：body={productIds,scene,bizScene:\"create_update\",sceneSource,campaignTypeView,campaignScene,isAdlab,adlabMode,getInfoByQueryScene,needProductActivity,needProductAggActivity,needCosRatio}"
+    },
+    {
+      "path": "/ad/api/creation/v1/product/list-products",
+      "method": "GET",
+      "size": 0,
+      "note": "商品自选列表（含grayOutCheckResults置灰原因）：?...&needChannelInfo=true。参数模板来自uni-creation页面JS"
+    },
+    {
+      "path": "/ad/api/creation/v1/product/product-detail-info",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/redpacket/getBrandPromotionTaskStatus",
+      "method": "GET",
+      "size": 47
+    },
+    {
+      "path": "/ad/api/creation/v1/shop-prom/get-ad-info",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/shop-prom/get-config-v2",
+      "method": "GET",
+      "size": 88
+    },
+    {
+      "path": "/ad/api/creation/v1/shop-prom/get-option",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/creation/v1/uni-prom-product/default-aweme-user",
+      "method": "GET",
+      "size": 958
+    },
+    {
+      "path": "/ad/api/creation/v1/uni_prom/get-suggested-estimate-v2",
+      "method": "POST",
+      "size": 381
+    },
+    {
+      "path": "/ad/api/data/v1/common/getDataNotices",
+      "method": "GET",
+      "size": 625
+    },
+    {
+      "path": "/ad/api/data/v1/common/getPayGmvChangeDate",
+      "method": "GET",
+      "size": 103
+    },
+    {
+      "path": "/ad/api/data/v1/common/getUserConfAndDataSet",
+      "method": "POST",
+      "size": 4501
+    },
+    {
+      "path": "/ad/api/data/v1/common/getUserConfAndDataSetByFrameId",
+      "method": "POST",
+      "size": 57941
+    },
+    {
+      "path": "/ad/api/data/v1/common/metric/templates",
+      "method": "GET",
+      "size": 1466
+    },
+    {
+      "path": "/ad/api/data/v1/common/statQuery",
+      "method": "POST",
+      "size": 195
+    },
+    {
+      "path": "/ad/api/data/v1/diagnosis/account",
+      "method": "GET",
+      "size": 2319
+    },
+    {
+      "path": "/ad/api/data/v1/diagnosis/get-optimization-info",
+      "method": "GET",
+      "size": 153
+    },
+    {
+      "path": "/ad/api/data/v1/home/get-recently-stat",
+      "method": "GET",
+      "size": 116
+    },
+    {
+      "path": "/ad/api/data/v1/material/get_source_list_new",
+      "method": "GET",
+      "size": 2205
+    },
+    {
+      "path": "/ad/api/data/v1/newcomer/report/check-modal",
+      "method": "GET",
+      "size": 86
+    },
+    {
+      "path": "/ad/api/data/v1/overview/getAnalysisReport",
+      "method": "POST",
+      "size": 137
+    },
+    {
+      "path": "/ad/api/data/v1/promotion/uniPromHasPcDelivery",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/pmc/agw/ListRoi2ProductNotDeleted",
+      "method": "GET",
+      "size": 87
+    },
+    {
+      "path": "/ad/api/pmc/agw/QueryCommissionKeyProducts",
+      "method": "GET",
+      "size": 62
+    },
+    {
+      "path": "/ad/api/pmc/agw/uni/get-uni-prom-has-pc-delivery",
+      "method": "GET",
+      "size": 333
+    },
+    {
+      "path": "/ad/api/pmc/v1/ad/get_coll_ad_ids",
+      "method": "GET",
+      "size": 59
+    },
+    {
+      "path": "/ad/api/pmc/v1/audit/get-repair-pack-info",
+      "method": "POST",
+      "size": 214
+    },
+    {
+      "path": "/ad/api/pmc/v1/audit/get_scene_key_map",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/pmc/v1/config/center",
+      "method": "POST",
+      "size": 8288
+    },
+    {
+      "path": "/ad/api/pmc/v1/diagnosis/getAdvLiveAdsClean",
+      "method": "GET",
+      "size": 94
+    },
+    {
+      "path": "/ad/api/pmc/v1/get_out_budget_campaign_info",
+      "method": "GET",
+      "size": 47
+    },
+    {
+      "path": "/ad/api/pmc/v1/get_out_budget_plan_info",
+      "method": "GET",
+      "size": 47
+    },
+    {
+      "path": "/ad/api/pmc/v1/list_ads_required",
+      "method": "POST",
+      "size": 239
+    },
+    {
+      "path": "/ad/api/pmc/v1/mallProduct/getActivityCenterInfo",
+      "method": "GET",
+      "size": 59
+    },
+    {
+      "path": "/ad/api/pmc/v1/popup_frequency",
+      "method": "POST",
+      "size": 178
+    },
+    {
+      "path": "/ad/api/pmc/v1/product/list",
+      "method": "POST",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/pmc/v1/qcpx/video_whitelist",
+      "method": "GET",
+      "size": 71
+    },
+    {
+      "path": "/ad/api/pmc/v1/qcpx/white-list",
+      "method": "GET",
+      "size": 547
+    },
+    {
+      "path": "/ad/api/pmc/v1/standard/get_summary_info",
+      "method": "POST",
+      "size": 583
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/ad/check-grab-first-screen-limit",
+      "method": "GET",
+      "size": 61
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/ad/get-roi2-migration-info",
+      "method": "GET",
+      "size": 196
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/ad/list-summary",
+      "method": "POST",
+      "size": 91
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/get-uni-red-pocket-info",
+      "method": "GET",
+      "size": 252
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/material/check-ad-material-usage",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/pmc/v1/uni-promotion/material/get-ad-material-counts",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/promotion/agw/IsAdvHitGrandPromotion",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/promotion/v1/activity/getSummaryForTrialDelivery",
+      "method": "GET",
+      "size": 47
+    },
+    {
+      "path": "/ad/api/promotion/v1/activity/get_charge_info",
+      "method": "GET",
+      "size": 808
+    },
+    {
+      "path": "/ad/api/promotion/v1/activity/get_try_post_activity_config",
+      "method": "GET",
+      "size": 173
+    },
+    {
+      "path": "/ad/api/promotion/v1/activity/get_user_global_status",
+      "method": "GET",
+      "size": 162
+    },
+    {
+      "path": "/ad/api/promotion/v1/get_auto_auth_guide",
+      "method": "GET",
+      "size": 47
+    },
+    {
+      "path": "/ad/api/promotion/v1/growth/check-user",
+      "method": "GET",
+      "size": 440
+    },
+    {
+      "path": "/ad/api/promotion/v1/material/get-video-resource",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/promotion/v1/new_comers/assurance_delivery/send-self-customer-award",
+      "method": "POST",
+      "size": 132
+    },
+    {
+      "path": "/ad/api/promotion/v1/redpacket/get_account_activity_info",
+      "method": "GET",
+      "size": 839
+    },
+    {
+      "path": "/ad/api/promotion/v1/whitelisting/award_send_ab_info",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/promotion/v1/whitelisting/get_growth_libra_info_by_shopId",
+      "method": "GET",
+      "size": 3912
+    },
+    {
+      "path": "/ad/api/promotion/v1/whitelisting/promotion_money_abtest",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/tool/agw/material/check-copy-material",
+      "method": "GET",
+      "size": 73
+    },
+    {
+      "path": "/ad/api/tool/v1/automatic-rules/get-ecp-warning-notice",
+      "method": "GET",
+      "size": 149
+    },
+    {
+      "path": "/ad/api/tool/v1/config/get-guide-offline-config",
+      "method": "GET",
+      "size": 1162
+    },
+    {
+      "path": "/ad/api/tool/v1/creative/get-material-source-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/tool/v1/get-ai-data-briefing-upgrade-switch",
+      "method": "GET",
+      "size": 1013
+    },
+    {
+      "path": "/ad/api/tool/v1/get-copilot-entry-config",
+      "method": "GET",
+      "size": 1645
+    },
+    {
+      "path": "/ad/api/tool/v1/quota/check-adv-quota-data",
+      "method": "GET",
+      "size": 80
+    },
+    {
+      "path": "/ad/api/tool/v1/tag-library/get-material-tags",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/account-info/get-customer-id",
+      "method": "GET",
+      "size": 3811
+    },
+    {
+      "path": "/ad/api/v1/account/agw/copilot/check-doudian-hit-libra",
+      "method": "POST",
+      "size": 42
+    },
+    {
+      "path": "/ad/api/v1/account/agw/daily-budget/get-remain-update-times",
+      "method": "GET",
+      "size": 58
+    },
+    {
+      "path": "/ad/api/v1/account/agw/dongchedi-contract-resign/is-contract-resign-needed",
+      "method": "POST",
+      "size": 42
+    },
+    {
+      "path": "/ad/api/v1/account/agw/dongchedi-contract-resign/resign-validation",
+      "method": "POST",
+      "size": 99
+    },
+    {
+      "path": "/ad/api/v1/account/agw/finance/verify-auto-charge-entrance",
+      "method": "GET",
+      "size": 257
+    },
+    {
+      "path": "/ad/api/v1/account/agw/get-aweme-auth-notice",
+      "method": "GET",
+      "size": 104
+    },
+    {
+      "path": "/ad/api/v1/account/agw/get-change-subject-notice",
+      "method": "GET",
+      "size": 63
+    },
+    {
+      "path": "/ad/api/v1/account/agw/get-self-sign-prompt-info",
+      "method": "GET",
+      "size": 495
+    },
+    {
+      "path": "/ad/api/v1/account/agw/home/notices",
+      "method": "GET",
+      "size": 207
+    },
+    {
+      "path": "/ad/api/v1/account/agw/notice/count",
+      "method": "GET",
+      "size": 170
+    },
+    {
+      "path": "/ad/api/v1/account/agw/service-agent/get-need-resign-cont-customer",
+      "method": "GET",
+      "size": 438831
+    },
+    {
+      "path": "/ad/api/v1/account/agw/service-agent/need-remind",
+      "method": "GET",
+      "size": 86
+    },
+    {
+      "path": "/ad/api/v1/account/contract/check_adv_need_update_no_end_cont",
+      "method": "GET",
+      "size": 65
+    },
+    {
+      "path": "/ad/api/v1/account/contract/get-contract-notice",
+      "method": "GET",
+      "size": 65
+    },
+    {
+      "path": "/ad/api/v1/account/daily-budget/get-account-budget",
+      "method": "GET",
+      "size": 217
+    },
+    {
+      "path": "/ad/api/v1/account/deposit/query-goods-direct-deposit-info",
+      "method": "GET",
+      "size": 1102
+    },
+    {
+      "path": "/ad/api/v1/account/deposit/verify-goods-direct-deposit-entrance",
+      "method": "GET",
+      "size": 414
+    },
+    {
+      "path": "/ad/api/v1/account/ebp/get-ebp-group-infos",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/finance/get-adv-balance",
+      "method": "GET",
+      "size": 761
+    },
+    {
+      "path": "/ad/api/v1/account/finance/get-shared-budget",
+      "method": "GET",
+      "size": 110
+    },
+    {
+      "path": "/ad/api/v1/account/finance/get_adv_balance",
+      "method": "GET",
+      "size": 761
+    },
+    {
+      "path": "/ad/api/v1/account/get-awaken-customer",
+      "method": "GET",
+      "size": 70
+    },
+    {
+      "path": "/ad/api/v1/account/get-customer-info",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/get-expiration-soon-redpacket-info",
+      "method": "GET",
+      "size": 86
+    },
+    {
+      "path": "/ad/api/v1/account/get-tcc-info",
+      "method": "GET",
+      "size": 4764
+    },
+    {
+      "path": "/ad/api/v1/account/get-uni-login",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/get-welfare-center-info",
+      "method": "GET",
+      "size": 171
+    },
+    {
+      "path": "/ad/api/v1/account/getEcpAccountType",
+      "method": "GET",
+      "size": 181
+    },
+    {
+      "path": "/ad/api/v1/account/getForbidRoi1AdInfo",
+      "method": "GET",
+      "size": 328
+    },
+    {
+      "path": "/ad/api/v1/account/getRelatedShop",
+      "method": "POST",
+      "size": 146
+    },
+    {
+      "path": "/ad/api/v1/account/get_adv_deposit_notify",
+      "method": "GET",
+      "size": 61
+    },
+    {
+      "path": "/ad/api/v1/account/home/tcc/waterfall",
+      "method": "GET",
+      "size": 1014
+    },
+    {
+      "path": "/ad/api/v1/account/home/total-balance",
+      "method": "GET",
+      "size": 366
+    },
+    {
+      "path": "/ad/api/v1/account/newcomer-roi2/get-adv-label",
+      "method": "GET",
+      "size": 46
+    },
+    {
+      "path": "/ad/api/v1/account/notice/qualification-change-status",
+      "method": "GET",
+      "size": 123
+    },
+    {
+      "path": "/ad/api/v1/account/shop/can-shop-use-goods-direct-deposit",
+      "method": "GET",
+      "size": 713
+    },
+    {
+      "path": "/ad/api/v1/account/shop/get-shop-limit-status",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/transfer/get-account-transfer-status",
+      "method": "GET",
+      "size": 96
+    },
+    {
+      "path": "/ad/api/v1/account/uni_prom/allow_product_mall_uni_prom",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/uni_prom/get_uni_prom_config",
+      "method": "GET",
+      "size": 468
+    },
+    {
+      "path": "/ad/api/v1/account/uni_prom/get_uniprom_auth_popupinfo",
+      "method": "GET",
+      "size": 1313
+    },
+    {
+      "path": "/ad/api/v1/account/user-list",
+      "method": "GET",
+      "size": 0
+    },
+    {
+      "path": "/ad/api/v1/account/user/get-whitelist",
+      "method": "GET",
+      "size": 18646
+    },
+    {
+      "path": "/ad/api/v1/account/user/info",
+      "method": "GET",
+      "size": 8425
+    },
+    {
+      "path": "/ad/marketing/data/api/v1/diagnosis/adv_quota_data",
+      "method": "GET",
+      "size": 2181
+    },
+    {
+      "path": "/ad/ocean/api/v1/promotion/getOngoingPromotionList",
+      "method": "GET",
+      "size": 66
+    },
+    {
+      "path": "/copilot/api/v1/agw/commonPush/pull/data",
+      "method": "POST",
+      "size": 1077
+    },
+    {
+      "path": "/copilot/api/v1/agw/commonPush/unread/query",
+      "method": "POST",
+      "size": 63
+    },
+    {
+      "path": "/copilot/api/v1/agw/session/human/latest",
+      "method": "GET",
+      "size": 56
+    },
+    {
+      "path": "/copilot/api/v1/agw/user/preinit",
+      "method": "POST",
+      "size": 180
+    },
+    {
+      "path": "/copilot/api/v1/agw/whiteList",
+      "method": "POST",
+      "size": 70
+    },
+    {
+      "path": "/nbs/api/bm/brand_matrix/list",
+      "method": "GET",
+      "size": 120
+    }
+  ]
+}

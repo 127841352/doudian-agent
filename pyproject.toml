@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doudian-agent"
+version = "0.1.0"
+description = "抖店 Agent 助理 — macOS Doudian Workbench & Qianchuan local-session HTTP CLI, Python SDK, and API catalog for AI agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "cryptography>=42.0.0",
+]
+keywords = ["doudian", "qianchuan", "agent", "ai-agent", "ecommerce", "cli", "api", "macos"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: MacOS X",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+doudian-agent = "doudian_agent.cli:main"
+doudian = "doudian_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/127841352/doudian-agent"
+Repository = "https://github.com/127841352/doudian-agent"
+Issues = "https://github.com/127841352/doudian-agent/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+doudian_agent = ["catalog/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
